@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies | MovieFinder</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2>MovieFinder</h2>
+
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('movies') }}">Movies</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Movies Section -->
+    <section class="movies-section">
+
+        <h1>Explore Movies</h1>
+        <p>Discover movies and find your next favorite.</p>
+
+        <!-- Search Bar -->
+        <form action="{{ url_for('movies') }}" method="GET" class="search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search movies..."
+                value="{{ request.args.get('search', '') }}"
+            >
+
+            <button type="submit">Search</button>
+        </form>
+
+        <!-- Movie List -->
+        <div class="movie-container">
+
+            {% for movie in movies %}
+            <div class="movie-card">
+
+                <!-- Movie Poster -->
+                <img
+                    src="{{ movie['poster'] }}"
+                    alt="{{ movie['title'] }} poster"
+                >
+
+                <!-- Movie Information -->
+                <div class="movie-info">
+
+                    <h3>{{ movie['title'] }}</h3>
+
+                    <p>Genre: {{ movie['genre'] }}</p>
+
+                    <p>
+                        Rating:
+                        {{ movie['rating'] }}/10
+                    </p>
+
+                    <p>
+                        Views:
+                        {{ movie['views'] }}
+                    </p>
+
+                    <a href="{{ url_for('details', movie_id=movie['id']) }}">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+                <p>No movies found.</p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MovieFinder. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
